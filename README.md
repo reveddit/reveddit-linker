@@ -14,4 +14,4 @@ A browser extension for quickly jumping between reddit and reveddit. Available f
 
 ## Building from source
 
-To use this extension via source code, simply run `yarn && yarn build` and load the resulting `dist` folder or zip file in your browser.
+To use this extension via source code, simply run `yarn && yarn build` and load the resulting `dist` folder or zip file in your browser. With Node 17 or newer, run `NODE_OPTIONS=--openssl-legacy-provider yarn build`, since webpack 4 needs it.

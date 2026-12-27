@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- The linker's store screenshots, 1280x800, in the look of Reveddit Real-Time's.
+     The body's class picks one: switch, menu or old. The page on Reveddit is a picture
+     of the site itself, with a made-up thread (on-reveddit.png), and on "old" the
+     buttons are the linker's own: open it as a page of old.reddit.com with the
+     extension loaded. The rest is drawn here. All names and words are made up. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store screenshot</title>
+<style>
+@font-face { font-family: Inter; src: url(inter.woff2); font-weight: 400 700 }
+:root { --ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+body { height: 800px; overflow: hidden; background: #0c1016; color: #fff; font-family: Inter; -webkit-font-smoothing: antialiased }
+body > * { position: absolute }
+.world { inset: 0 }
+.words { left: 56px; top: 66px; width: 446px; display: none }
+h1 { font-size: 58px; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance }
+.words p { margin-top: 20px; font-size: 26px; font-weight: 600; line-height: 1.36; text-wrap: balance; color: #c5d0da }
+.words .note { margin-top: 18px; font-size: 20px; font-weight: 500; color: #9fb0bf }
+.window { display: none; left: 532px; width: 700px; border-radius: 18px; overflow: hidden; background: #fff; color: #0f1a1c; font-family: var(--ui); box-shadow: 0 16px 48px rgb(0 0 0 / 0.45) }
+.switch .for-switch, .menu .for-menu, .old .for-old { display: block }
+
+.toolbar { display: flex; align-items: center; gap: 20px; height: 66px; padding: 0 22px; background: #e9eff4 }
+.address { flex: 1; height: 42px; padding: 0 22px; border-radius: 21px; background: #fff; font: 400 21px/42px var(--ui); color: #44525e; white-space: nowrap; overflow: hidden }
+.address b { font-weight: 600; color: #0f1a1c }
+.icon { position: relative; width: 38px; height: 38px }
+.icon img { display: block; width: 38px }
+.icon.clicked::before { content: ''; position: absolute; inset: -9px; border-radius: 15px; background: rgb(47 139 216 / 0.24) }
+.icon.clicked img { position: relative }
+.toolbar i { width: 5px; height: 27px; background: radial-gradient(circle 2.6px at 50% 50%, #5b6b7a 98%, transparent) 0 0 / 5px 9px }
+.cursor { display: none; width: 46px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.35)) }
+
+.by { font-size: 18px; color: #5c6c74 }
+.by b { font-weight: 600; color: #0f1a1c }
+h2 { font-size: 25px; line-height: 1.3; font-weight: 600; margin: 5px 0 0 }
+.row { display: flex; gap: 28px; margin-top: 9px; font-size: 17px; font-weight: 600; color: #44525e }
+.row span { display: flex; align-items: center; gap: 8px }
+.row svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round }
+.comment { display: flex; gap: 14px; margin-top: 14px }
+.face { position: relative; overflow: hidden; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #3c97de }
+.face::before, .face::after { content: ''; position: absolute; border-radius: 50%; background: rgb(255 255 255 / 0.88) }
+.face::before { left: 10px; top: 8px; width: 20px; height: 20px }
+.face::after { left: 4px; top: 28px; width: 32px; height: 24px }
+.said { font-size: 23px; line-height: 1.4; margin-top: 2px }
+
+/* One click: the page on Reddit, and the same one on Reveddit */
+.on-reddit { top: 48px; height: 268px }
+.on-reddit .in { padding: 16px 26px }
+.on-reveddit { top: 366px; height: 386px }
+.on-reveddit img.taken { display: block; width: 700px }
+.arrow { display: none; left: 1133px; top: 308px; width: 66px }
+.switch .cursor { left: 1166px; top: 88px }
+
+/* The menu a right click opens */
+.feed { top: 56px }
+.feed .post:last-child { border: 0; padding-bottom: 24px }
+.post { padding: 20px 26px 18px; border-bottom: 1px solid #dfe5e8 }
+.feed .post h2 { font-size: 27px }
+.choices { display: none; left: 706px; top: 226px; width: 420px; padding: 9px; border-radius: 13px; background: #fbfcfd; color: #16212a; font: 400 22px/44px var(--ui); box-shadow: 0 0 0 1px rgb(15 26 28 / 0.14), 0 18px 50px rgb(7 28 48 / 0.4) }
+.choices div { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 14px; border-radius: 8px; white-space: nowrap }
+.choices hr { margin: 7px 14px; border: 0; border-top: 1px solid #dbe2e7 }
+.choices .this { background: #d9eafa; font-weight: 600 }
+.choices img { width: 28px }
+.menu .cursor { left: 1040px; top: 413px }
+
+/* Old Reddit, whose buttons the linker adds to */
+.oldest { top: 56px; padding-bottom: 26px; font: 400 22px/1.4 Verdana, Geneva, sans-serif; color: #222 }
+.oldest .head { display: flex; align-items: flex-end; gap: 20px; height: 62px; padding: 0 24px; background: #cee3f8; border-bottom: 1px solid #5f99cf; font-size: 19px; font-weight: 700; line-height: 38px }
+.oldest .head b { align-self: center; font-size: 21px; color: #1b2a38 }
+.oldest .head span { padding: 0 14px; background: #eff7ff; color: #369 }
+.oldest .head span.on { background: #fff; color: #ff4500; border: 1px solid #5f99cf; border-bottom-color: #fff; margin-bottom: -1px }
+.oldest a { color: inherit; text-decoration: none }
+.thing { display: flex; gap: 18px; padding: 20px 24px 4px }
+.votes { width: 54px; flex: none; text-align: center; font-weight: 700; color: #c6c6c6; font-size: 20px; line-height: 1.25 }
+.votes::before, .votes::after { content: ''; display: block; width: 24px; height: 19px; margin: 4px auto; background: #c6c6c6; clip-path: polygon(50% 0, 100% 55%, 72% 55%, 72% 100%, 28% 100%, 28% 55%, 0 55%) }
+.votes::after { transform: scaleY(-1) }
+.title a { font-size: 25px; color: #00f }
+.title small { font-size: 17px; color: #888 }
+.tagline { font-size: 17px; line-height: 1.55; color: #888 }
+.tagline a { color: #369 }
+.tagline em { font-style: normal }
+ul.buttons { display: flex; gap: 17px; padding: 0; list-style: none; font-size: 18px; line-height: 40px; font-weight: 700; color: #888; white-space: nowrap }
+ul.buttons li:has(a[href*='reveddit']) { outline: 3px solid #2f8bd8; outline-offset: -3px; border-radius: 9px; padding: 0 10px; margin: 0 -4px; background: #e8f3fd; color: #1b4e7c }
+.oldest .comments { margin: 16px 24px 0; border-top: 1px dotted #888; padding-top: 12px; font-size: 21px }
+.oldest .comment { display: block; margin: 0; padding: 12px 0 4px; }
+.usertext { font-size: 22px; line-height: 1.5 }
+.usertext.grayed { color: #888 }
+</style>
+</head>
+<body>
+        <svg class="world" width="1280" height="800" font-family="Inter" font-weight="700">
+            <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                    <stop stop-color="#07090c" />
+                    <stop offset="0.5" stop-color="#0c1016" />
+                    <stop offset="1" stop-color="#172230" />
+                </linearGradient>
+                <radialGradient id="glow">
+                    <stop stop-color="#2f8bd8" stop-opacity="0.5" />
+                    <stop offset="0.3" stop-color="#2f8bd8" stop-opacity="0.27" />
+                    <stop offset="0.62" stop-color="#2f8bd8" stop-opacity="0.08" />
+                    <stop offset="1" stop-color="#2f8bd8" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sea" x2="0" y2="1">
+                    <stop stop-color="#0b2a4e" />
+                    <stop offset="1" stop-color="#06182c" />
+                </linearGradient>
+                <filter id="soft" x="-5%" y="-200%" width="110%" height="500%">
+                    <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <path
+                    id="crest"
+                    d="M-68 716c61.2-12.15 108.8-12.15 170 0s108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0"
+                />
+                <g id="name">
+                    <path
+                        d="M56 519.16H69.22V820H56ZM69.22 531.01C73.36 522.47 80.8 518.06 90.72 518.06V540.65L78.32 539.83C72.26 542.03 69.22 547.26 69.22 554.98Z"
+                    />
+                    <circle cx="90.72" cy="532.66" r="14.6" />
+                    <text x="106.35" y="566" font-size="85.8">eveddit</text>
+                </g>
+                <clipPath id="water">
+                    <path
+                        d="M-68 716c61.2-12.15 108.8-12.15 170 0s108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0 108.8-12.15 170 0 108.8 12.15 170 0V820H-68Z"
+                    />
+                </clipPath>
+            </defs>
+            <g>
+                <path fill="url(#sky)" d="M0 0H1280V730H0Z" />
+                <circle fill="url(#glow)" cx="760" cy="700" r="720" />
+                <g clip-path="url(#water)"><path fill="url(#sea)" d="M0 700H1280V800H0Z" /></g>
+                <use href="#crest" fill="none" stroke="#5aaeee" stroke-width="6" opacity="0.35" filter="url(#soft)" />
+                <use href="#crest" fill="none" stroke="#79bdf0" stroke-width="1.5" opacity="0.65" />
+            </g>
+            <use href="#name" fill="#fff" />
+            <circle fill="#071c30" cx="92.37" cy="532.66" r="6.89" />
+            <g clip-path="url(#water)"><use href="#name" fill="#79bdf0" /></g>
+            <text x="106.35" y="628" font-size="48" fill="#fff">linker</text>
+        </svg>
+
+<div class="words for-switch"><h1>Switch between Reddit and Reveddit</h1><p>One click on the icon opens the same page on the other site.</p><p class="note">Reveddit needs its free extension, Real‑Time, to show what was removed.</p></div>
+<div class="words for-menu"><h1>Or right-click a post or page</h1><p>Choose “View on re(ve)ddit”, and it opens there.</p></div>
+<div class="words for-old"><h1>A button on old Reddit, too</h1><p>It’s under every post and every removed comment.</p></div>
+
+<div class="window for-switch on-reddit"><div class="toolbar"><span class="address"><b>reddit.com</b>/r/CityTransitTalk/comments</span><span class="icon clicked"><img src="../icons/icon.svg" alt=""></span><i></i></div><div class="in"><h2>Which buses still run late?</h2><div class="comment"><span class="face"></span><div><div class="by"><b>plum_lantern</b> • 10 hr. ago</div><div class="said">The 14, after 9 PM. It’s on page 3 of the plan.</div><div class="row"><span><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 12h4.6v8.5h5.8V12h4.6z"/></svg>57<svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 12h4.6V3.5h5.8V12h4.6z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg>Reply</span><span><svg viewBox="0 0 24 24"><path d="M13.5 5.5 20 11.5l-6.5 6v-3.6c-4.6 0-7.4 1.2-9.5 4.1.6-5.2 3.4-8.5 9.5-9.2z"/></svg>Share</span></div></div></div></div></div>
+<svg class="arrow for-switch" viewBox="0 0 66 66" fill="none" stroke="#79bdf0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V50M18 36 33 51 48 36"/></svg>
+<div class="window for-switch on-reveddit"><div class="toolbar"><span class="address"><b>reveddit.com</b>/v/CityTransitTalk/comments</span><span class="icon"><img src="../icons/icon.svg" alt=""></span><i></i></div><img class="taken" src="on-reveddit.png" alt=""></div>
+
+<div class="window for-menu feed"><div class="toolbar"><span class="address"><b>reddit.com</b>/r/CityTransitTalk</span><span class="icon"><img src="../icons/icon.svg" alt=""></span><i></i></div><div class="post"><div class="by"><b>r/CityTransitTalk</b> • 12 hr. ago</div><h2>Which buses still run late?</h2><div class="row"><span><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 12h4.6v8.5h5.8V12h4.6z"/></svg>214<svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 12h4.6V3.5h5.8V12h4.6z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg>3</span><span><svg viewBox="0 0 24 24"><path d="M13.5 5.5 20 11.5l-6.5 6v-3.6c-4.6 0-7.4 1.2-9.5 4.1.6-5.2 3.4-8.5 9.5-9.2z"/></svg>Share</span></div></div><div class="post"><div class="by"><b>r/CityTransitTalk</b> • 15 hr. ago</div><h2>Who else takes the first tram of the day?</h2><div class="row"><span><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 12h4.6v8.5h5.8V12h4.6z"/></svg>88<svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 12h4.6V3.5h5.8V12h4.6z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg>41</span><span><svg viewBox="0 0 24 24"><path d="M13.5 5.5 20 11.5l-6.5 6v-3.6c-4.6 0-7.4 1.2-9.5 4.1.6-5.2 3.4-8.5 9.5-9.2z"/></svg>Share</span></div></div><div class="post"><div class="by"><b>r/CityTransitTalk</b> • 19 hr. ago</div><h2>The new stop names are up</h2><div class="row"><span><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 12h4.6v8.5h5.8V12h4.6z"/></svg>63<svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 12h4.6V3.5h5.8V12h4.6z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg>17</span><span><svg viewBox="0 0 24 24"><path d="M13.5 5.5 20 11.5l-6.5 6v-3.6c-4.6 0-7.4 1.2-9.5 4.1.6-5.2 3.4-8.5 9.5-9.2z"/></svg>Share</span></div></div><div class="post"><div class="by"><b>r/CityTransitTalk</b> • 22 hr. ago</div><h2>Found a blue umbrella on the 14</h2><div class="row"><span><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 12h4.6v8.5h5.8V12h4.6z"/></svg>51<svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 12h4.6V3.5h5.8V12h4.6z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg>9</span><span><svg viewBox="0 0 24 24"><path d="M13.5 5.5 20 11.5l-6.5 6v-3.6c-4.6 0-7.4 1.2-9.5 4.1.6-5.2 3.4-8.5 9.5-9.2z"/></svg>Share</span></div></div></div>
+<div class="choices for-menu"><div>Open link in new tab</div><div>Open link in new window</div><div>Copy link address</div><hr><div class="this"><img src="../icons/icon.svg" alt="">View on re(ve)ddit</div><hr><div>Inspect</div></div>
+
+<div class="window for-old oldest"><div class="head"><b>CITYTRANSITTALK</b><span class="on">comments</span><span>related</span></div>
+<div class="thing link" data-fullname="t3_zlate" data-permalink="/r/CityTransitTalk/comments/zlate/which_buses_still_run_late/"><div class="votes">214</div><div><p class="title"><a>Which buses still run late?</a> <small>(self.CityTransitTalk)</small></p><p class="tagline">submitted 12 hours ago by <a>north_fern_ok</a></p><ul class="buttons"><li>3 comments</li><li>share</li><li>save</li><li>hide</li></ul></div></div>
+<div class="comments">all 3 comments
+<div class="thing comment" data-fullname="t1_zlateb" data-permalink="/r/CityTransitTalk/comments/zlate/which_buses_still_run_late/zlateb/"><p class="tagline">[–] <em>[deleted]</em> 10 hours ago</p><div class="usertext grayed"><div class="usertext-body">[removed]</div></div><ul class="buttons"><li>permalink</li><li>embed</li><li>save</li><li>report</li></ul></div>
+<div class="thing comment" data-fullname="t1_zlatec" data-permalink="/r/CityTransitTalk/comments/zlate/which_buses_still_run_late/zlatec/"><p class="tagline">[–] <a>mapleandrain</a> 21 points 9 hours ago</p><div class="usertext"><div class="usertext-body">Not the 6 anymore, sadly.</div></div><ul class="buttons"><li>permalink</li><li>embed</li><li>save</li><li>report</li></ul></div>
+<div class="thing comment" data-fullname="t1_zlated" data-permalink="/r/CityTransitTalk/comments/zlate/which_buses_still_run_late/zlated/"><p class="tagline">[–] <a>harbor_line_9</a> 12 points 8 hours ago</p><div class="usertext"><div class="usertext-body">The night tram, but only on weekends.</div></div></div></div></div>
+<svg class="cursor for-switch for-menu" viewBox="0 0 24 32"><path d="M3 2v23.500l5.600-5 3.500 8.300 4.200-1.800-3.500-8.200H20z" fill="#0f1a1c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+</body>
+</html>
